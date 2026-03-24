@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GST305-Quiz</title>
+    <style>
+      body {
+        background: #001e4d;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .app {
+        background: #fff;
+        width: 90%;
+        max-width: 600px;
+        margin: 100px auto 0;
+        border-radius: 10px;
+        padding: 30px;
+      }
+      .app h1 {
+        font-size: 25px;
+        color: #001e4d;
+        font-weight: 600;
+        border-bottom: 1px solid #001e4d;
+        padding-bottom: 20px;
+      }
+      .quiz {
+        padding: 20px 0;
+      }
+      .quiz h2 {
+        font-size: 20px;
+        color: #001e4d;
+        font-weight: 600;
+      }
+      .btn {
+        background: #fff;
+        color: #222;
+        font-weight: 500;
+        width: 100%;
+        border: 1px solid #222;
+        padding: 10px;
+        margin: 10px 0;
+        text-align: left;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn:hover:not([disabled]) {
+        background: #222;
+        color: #fff;
+      }
+      .btn:disabled {
+        cursor: no-drop;
+      }
+      #next-btn {
+        background: #001e4d;
+        color: #fff;
+        font-weight: 500;
+        width: 150px;
+        border: 0;
+        padding: 10px;
+        margin: 20px auto 0;
+        border-radius: 4px;
+        cursor: pointer;
+        display: none; /* Hidden until an answer is selected */
+      }
+      .correct {
+        background: #9aeabc !important;
+      }
+      .incorrect {
+        background: #ff9393 !important;
+      }
+      .hidden{
+        display: none;
+      }
+      p{
+        text-align: center;
+        padding-bottom: 0;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <div class="app">
+      <h1>GST 305 Quiz</h1>
+      <div class="quiz">
+        <h2 id="question">Question Here</h2>
+        <div id="answer-buttons">
+          </div>
+        <button id="next-btn">Next</button>
+        <p>By <em>Miracle MI</em></p>
+      </div>
+    </div>
+
+    <script>
+const questions = [
+  {
+    question: "An individual who initiates, creates and manages a new business can be called",
+    answers: [
+      { text: "A leader", correct: false },
+      { text: "A manager", correct: false },
+      { text: "An entrepreneur", correct: true },
+      { text: "A professional", correct: false },
+    ],
+  },
+  {
+    question: "Trademarks relate to",
+    answers: [
+      { text: "Practice and knowledge acquired through experience", correct: false },
+      { text: "The protection of proprietary information of commercial value", correct: false },
+      { text: "The right to reproduce one's own original work", correct: false },
+      { text: "Brand identity", correct: true },
+    ],
+  },
+  {
+    question: "Which could provide an individual with the motivation to start a new business venture?",
+    answers: [
+      { text: "The financial rewards.", correct: false },
+      { text: "A desire to be independent.", correct: false },
+      { text: "Risk-taking", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "Which of the following factors would not be included in a PESTLE analysis?",
+    answers: [
+      { text: "Government re-cycling policy.", correct: false },
+      { text: "Proposed reduction in interest rates.", correct: false },
+      { text: "Competitor activity.", correct: true },
+      { text: "Demographic changes.", correct: false },
+    ],
+  },
+  {
+    question: "Which industrial sector tends to naturally promote small-scale businesses and Entrepreneurship, and generally has lower barriers to market entry?",
+    answers: [
+      { text: "Service.", correct: true },
+      { text: "Manufacturing.", correct: false },
+      { text: "Distribution.", correct: false },
+      { text: "Agriculture.", correct: false },
+    ],
+  },
+  {
+    question: "Why are small businesses important to a country's economy?",
+    answers: [
+      { text: "They give an outlet for entrepreneurs.", correct: false },
+      { text: "They can provide specialist support to larger companies.", correct: false },
+      { text: "They can be innovators of new products.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "A business arrangement where one party allows another party to use a business name and sell its products or services is known as:",
+    answers: [
+      { text: "A cooperative.", correct: false },
+      { text: "A franchise.", correct: true },
+      { text: "An owner-manager business.", correct: false },
+      { text: "A limited company.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following is the reason for business failure?",
+    answers: [
+      { text: "Lack of market research.", correct: false },
+      { text: "Poor financial control.", correct: false },
+      { text: "Poor management.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "The use of informal networks by entrepreneurs to gather information is known as:",
+    answers: [
+      { text: "Secondary research.", correct: false },
+      { text: "Entrepreneurial networking.", correct: true },
+      { text: "Informal parameters.", correct: false },
+      { text: "Marketing", correct: false },
+    ],
+  },
+  {
+    question: "Good sources of information for an entrepreneur about competitors can be obtained from:",
+    answers: [
+      { text: "Websites.", correct: false },
+      { text: "Product information leaflets.", correct: false },
+      { text: "Company reports and published accounts.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "A new venture's business plan is important because:",
+    answers: [
+      { text: "It helps to persuade others to commit funding to the venture.", correct: false },
+      { text: "Can help demonstrate the viability of the venture.", correct: false },
+      { text: "Provides a guide for business activities by defining objectives.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "Primary data is:",
+    answers: [
+      { text: "The most important data.", correct: false },
+      { text: "The data that is collected first.", correct: false },
+      { text: "New data specifically collected for a project.", correct: true },
+      { text: "Data that is collected second.", correct: false },
+    ],
+  },
+  {
+    question: "Innovation can best be defined as:",
+    answers: [
+      { text: "The generation of new ideas.", correct: false },
+      { text: "The evolution of new ideas.", correct: false },
+      { text: "The opposite of creativity.", correct: false },
+      { text: "The successful exploitation of new ideas.", correct: true },
+    ],
+  },
+  {
+    question: "Which of these statements best describes the context for entrepreneurship?",
+    answers: [
+      { text: "Entrepreneurship takes place in small businesses.", correct: false },
+      { text: "Entrepreneurship takes place in large businesses.", correct: false },
+      { text: "Entrepreneurship takes place in a wide variety of contexts.", correct: true },
+      { text: "Entrepreneurship does not take place in social enterprises.", correct: false },
+    ],
+  },
+  {
+    question: "Entrepreneurs are motivated by:",
+    answers: [
+      { text: "Money.", correct: false },
+      { text: "Personal values.", correct: false },
+      { text: "Pull influences.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "Which of the following are described as one of the Big Five personality traits?",
+    answers: [
+      { text: "Tolerance of others.", correct: false },
+      { text: "Need for achievement.", correct: true },
+      { text: "Propensity to leadership.", correct: false },
+      { text: "Locus of control.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following is least likely to influence the timing of new business births?",
+    answers: [
+      { text: "Government policies.", correct: false },
+      { text: "Profitability.", correct: false },
+      { text: "Consumer expenditure.", correct: false },
+      { text: "Weather conditions.", correct: true },
+    ],
+  },
+  {
+    question: "Which of the following statements is false?",
+    answers: [
+      { text: "Market segmentation is a useful process for small businesses to undertake.", correct: false },
+      { text: "Selling is essentially a matching process.", correct: false },
+      { text: "A benefit is the value of a product feature to a customer.", correct: false },
+      { text: "It is a good idea for small businesses to compete solely on price.", correct: true },
+    ],
+  },
+  {
+    question: "The purpose of all good small business strategy is:",
+    answers: [
+      { text: "To increase turnover.", correct: false },
+      { text: "To increase profitability.", correct: false },
+      { text: "To achieve competitive advantage.", correct: false },
+      { text: "To achieve stated objectives.", correct: true },
+    ],
+  },
+  {
+    question: "Which of the following is a recognized disadvantage of setting up as a start-up as compared with other routes to market entry?",
+    answers: [
+      { text: "Less satisfaction of the owners.", correct: false },
+      { text: "Less help from various agencies.", correct: false },
+      { text: "There are more funds required.", correct: false },
+      { text: "There is a high failure rate.", correct: true },
+    ],
+  },
+  {
+    question: "Someone legally appointed to resolve the financial difficulties of an insolvent firm is called:",
+    answers: [
+      { text: "An administrator.", correct: true },
+      { text: "A predator.", correct: false },
+      { text: "An auditor.", correct: false },
+      { text: "A turnaround consultant.", correct: false },
+    ],
+  },
+  {
+    question: "Goods or services reach the market place through:",
+    answers: [
+      { text: "Marketing channels.", correct: true },
+      { text: "Multilevel pyramids.", correct: false },
+      { text: "Monopolies.", correct: false },
+      { text: "Multiplication.", correct: false },
+    ],
+  },
+  {
+    question: "To provide financial assistance to entrepreneurs the government has set up a number of:",
+    answers: [
+      { text: "Financial advisors.", correct: false },
+      { text: "Financial intermediaries.", correct: false },
+      { text: "Industrial estates.", correct: false },
+      { text: "Financial institutions.", correct: true },
+    ],
+  },
+  {
+    question: "State Industrial corporations engage in the development of:",
+    answers: [
+      { text: "Industrial estates.", correct: true },
+      { text: "Institutional estates.", correct: false },
+      { text: "Individual investors.", correct: false },
+      { text: "Agricultural entrepreneurs.", correct: false },
+    ],
+  },
+  {
+    question: "__________ is the first development bank of the country.",
+    answers: [
+      { text: "ICICI.", correct: false },
+      { text: "IDBI.", correct: false },
+      { text: "SFC.", correct: false },
+      { text: "IFCI.", correct: true },
+    ],
+  },
+  {
+    question: "IFCI stands for:",
+    answers: [
+      { text: "Industrial finance corporation of India.", correct: true },
+      { text: "Institutional finance corporation of India.", correct: false },
+      { text: "Industrial funding corporation of India.", correct: false },
+      { text: "Indian finance corporation and institution.", correct: false },
+    ],
+  },
+  {
+    question: "IFCI has been converted into a:",
+    answers: [
+      { text: "Joint-stock company.", correct: true },
+      { text: "Co-operative society.", correct: false },
+      { text: "Partnership firm.", correct: false },
+      { text: "Sole proprietorship.", correct: false },
+    ],
+  },
+  {
+    question: "SIDBI was set up as a subsidiary of:",
+    answers: [
+      { text: "IDBI.", correct: true },
+      { text: "IFCI.", correct: false },
+      { text: "ICICI.", correct: false },
+      { text: "SFC.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following is a function of SIDBI?",
+    answers: [
+      { text: "Extension of seed capital.", correct: false },
+      { text: "Discounting of bills.", correct: false },
+      { text: "Providing factoring services.", correct: false },
+      { text: "All of the above.", correct: true },
+    ],
+  },
+  {
+    question: "SFC is prohibited from granting financial assistance to any company whose aggregate paid-up capital exceed:",
+    answers: [
+      { text: "1 crore.", correct: true },
+      { text: "1.5 crores.", correct: false },
+      { text: "2 crores.", correct: false },
+      { text: "2.5 crores.", correct: false },
+    ],
+  },
+  {
+    question: "SIPCOT's financial assistance is in the form of:",
+    answers: [
+      { text: "Term loan.", correct: false },
+      { text: "Seed capital scheme.", correct: false },
+      { text: "Underwriting the capital issues.", correct: false },
+      { text: "All of the above.", correct: true },
+    ],
+  },
+  {
+    question: "The business development department of SIPCOT guides entrepreneurs in:",
+    answers: [
+      { text: "Applying for licences.", correct: false },
+      { text: "Approval on collaboration.", correct: false },
+      { text: "Allocation of scarce raw materials.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "TIIC is sponsored by the:",
+    answers: [
+      { text: "Government of Karnataka.", correct: false },
+      { text: "Government of Andhra Pradesh.", correct: false },
+      { text: "Government of Kerala.", correct: false },
+      { text: "Government of Tamil Nadu.", correct: true },
+    ],
+  },
+  {
+    question: "In backward areas, term loans for expansion or setting up a new unit are available at:",
+    answers: [
+      { text: "Concessional terms.", correct: true },
+      { text: "Differential terms.", correct: false },
+      { text: "Standard terms.", correct: false },
+      { text: "Specific terms.", correct: false },
+    ],
+  },
+  {
+    question: "A commercial banker would prefer a __________ debt-equity ratio over the years as it indicates financial strength of a unit.",
+    answers: [
+      { text: "Declining.", correct: true },
+      { text: "Increasing.", correct: false },
+      { text: "Stable.", correct: false },
+      { text: "Fluctuating.", correct: false },
+    ],
+  },
+  {
+    question: "EDPs course contents contains:",
+    answers: [
+      { text: "General introduction to entrepreneurs.", correct: false },
+      { text: "Motivation training.", correct: false },
+      { text: "Managerial skills.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "Entrepreneurial Guidance Bureau (EGB) was set up by:",
+    answers: [
+      { text: "SISI.", correct: false },
+      { text: "SIPCOT.", correct: false },
+      { text: "IIC.", correct: true },
+      { text: "SIDCO.", correct: false },
+    ],
+  },
+  {
+    question: "__________ can be defined as a specifically evolved work plan to achieve a specific objective within a specific period of time:",
+    answers: [
+      { text: "Idea generation.", correct: false },
+      { text: "Opportunity Scanning.", correct: false },
+      { text: "Project.", correct: true },
+      { text: "Strategy.", correct: false },
+    ],
+  },
+  {
+    question: "Large investment is made in fixed assets, the project will be termed as:",
+    answers: [
+      { text: "Capital Intensive.", correct: true },
+      { text: "Labour Intensive.", correct: false },
+      { text: "Product Intensive.", correct: false },
+      { text: "Market Intensive.", correct: false },
+    ],
+  },
+  {
+    question: "PERT stands for:",
+    answers: [
+      { text: "Programme Evaluation and Research Techniques.", correct: false },
+      { text: "Project Evaluation and Review Techniques.", correct: false },
+      { text: "Programme Evaluation and Review Techniques.", correct: true },
+      { text: "Project Evaluation and Research Techniques.", correct: false },
+    ],
+  },
+  {
+    question: "__________ is used to accomplish the project economically in the minimum available time with limited resources:",
+    answers: [
+      { text: "Project Scheduling.", correct: true },
+      { text: "Network Analysis.", correct: false },
+      { text: "Budget Analysis.", correct: false },
+      { text: "Critical Planning.", correct: false },
+    ],
+  },
+  {
+    question: "__________ is a form of financing especially for funding high technology, high risk and perceived high reward projects:",
+    answers: [
+      { text: "Fixed capital.", correct: false },
+      { text: "Current capital.", correct: false },
+      { text: "Seed capital.", correct: false },
+      { text: "Venture capital.", correct: true },
+    ],
+  },
+  {
+    question: "In __________ machines and equipments are arranged in the order or sequence in which they are to be used for manufacturing the product:",
+    answers: [
+      { text: "Factory Layout.", correct: false },
+      { text: "Product Layout.", correct: true },
+      { text: "Process Layout.", correct: false },
+      { text: "Combined Layout.", correct: false },
+    ],
+  },
+  {
+    question: "The term __________ denotes bonus or financial aid which is given by a government to an industry to help it compete with other units:",
+    answers: [
+      { text: "Incentive.", correct: false },
+      { text: "Subsidy.", correct: false },
+      { text: "Bounty.", correct: true },
+      { text: "Concession.", correct: false },
+    ],
+  },
+  {
+    question: "The granting of cash subsidy on the capital investment is called:",
+    answers: [
+      { text: "Concessional finance.", correct: false },
+      { text: "Quantum of Subsidy.", correct: false },
+      { text: "Interest Subsidy.", correct: false },
+      { text: "Central Investment Subsidy.", correct: true },
+    ],
+  },
+  {
+    question: "New Small Scale industries are exempted from the payment of income tax under section 80J is called:",
+    answers: [
+      { text: "Development Rebate.", correct: false },
+      { text: "Investment Allowance.", correct: false },
+      { text: "Rehabilitation Allowance.", correct: false },
+      { text: "Tax Holiday", correct: true },
+    ],
+  },
+  {
+    question: "__________ is primarily concerned with the identification of the project demand potential and the selection of the optimal technology.",
+    answers: [
+      { text: "Techno-economic analysis.", correct: true },
+      { text: "Feasibility analysis.", correct: false },
+      { text: "Input analysis.", correct: false },
+      { text: "Financial analysis.", correct: false },
+    ],
+  },
+  {
+    question: "__________ refers to some action which is a time consuming effort necessary to complete a specific event.",
+    answers: [
+      { text: "A Network.", correct: false },
+      { text: "An Activity.", correct: true },
+      { text: "An Event.", correct: false },
+      { text: "A Node.", correct: false },
+    ],
+  },
+  {
+    question: "__________ is a graphical representation of the various activity and event relating to a project.",
+    answers: [
+      { text: "Network analysis.", correct: false },
+      { text: "Scheduling technique.", correct: false },
+      { text: "Logical Model.", correct: false },
+      { text: "Network Diagram.", correct: true },
+    ],
+  },
+  {
+    question: "Activities which must be finished before a given event can occur are termed as:",
+    answers: [
+      { text: "Preceeding Activities.", correct: true },
+      { text: "Succeeding Activities", correct: false },
+      { text: "Concurrent Activities", correct: false },
+      { text: "Dummy Activities.", correct: false },
+    ],
+  },
+  {
+    question: "Activities which can be accomplished simultaneously are termed as:",
+    answers: [
+      { text: "Preceeding Activities.", correct: false },
+      { text: "Succeeding Activities.", correct: false },
+      { text: "Concurrent Activities.", correct: true },
+      { text: "Dummy Activities.", correct: false },
+    ],
+  },
+  {
+    question: "EST stands for:",
+    answers: [
+      { text: "Earliest Start Time.", correct: true },
+      { text: "Event Start Time.", correct: false },
+      { text: "Effective Start Time.", correct: false },
+      { text: "Essential Start Time.", correct: false },
+    ],
+  },
+  {
+    question: "Additional time which a non-critical activity can consume without increasing the project duration is called:",
+    answers: [
+      { text: "Total Float.", correct: true },
+      { text: "Free Float", correct: false },
+      { text: "Independent Float.", correct: false },
+      { text: "Dependant Float", correct: false },
+    ],
+  },
+  {
+    question: "__________ is an event-oriented approach.",
+    answers: [
+      { text: "CPM.", correct: false },
+      { text: "GERT.", correct: false },
+      { text: "PERT.", correct: true },
+      { text: "WASP.", correct: false },
+    ],
+  },
+  {
+    question: "__________ is an activity-oriented approach.",
+    answers: [
+      { text: "GERT", correct: false },
+      { text: "PERT", correct: false },
+      { text: "CPM.", correct: true },
+      { text: "WASP", correct: false },
+    ],
+  },
+  {
+    question: "__________ is the analysis of costs and benefits of a proposed project with the goal of assuming a rational allocation of limited funds.",
+    answers: [
+      { text: "Project formulation.", correct: false },
+      { text: "Project evaluation.", correct: false },
+      { text: "Project appraisal.", correct: true },
+      { text: "Project Design.", correct: false },
+    ],
+  },
+  {
+    question: "__________ may be defined as the excess of the present value of project cash inflows over that of outflows.",
+    answers: [
+      { text: "Net present value technique.", correct: true },
+      { text: "Average rate of return.", correct: false },
+      { text: "Benefit-Cost ratio.", correct: false },
+      { text: "Internal rate of return", correct: false },
+    ],
+  },
+  {
+    question: "Decisions taken by an entrepreneur on behalf of his enterprise are known as _________.",
+    answers: [
+      { text: "Organizational decisions.", correct: true },
+      { text: "Personal decisions.", correct: false },
+      { text: "Routine decisions.", correct: false },
+      { text: "Strategic decisions", correct: false },
+    ],
+  },
+  {
+    question: "Decisions which are concerned with policy matters and exercise fundamental influence on the objectives of the organization are called as ____________.",
+    answers: [
+      { text: "Organizational decisions.", correct: false },
+      { text: "Personal decisions.", correct: false },
+      { text: "Routine decisions.", correct: false },
+      { text: "Strategic decisions.", correct: true },
+    ],
+  },
+  {
+    question: "_________________ is a problem-solving technique designed to produce numerous ideas in a short period:",
+    answers: [
+      { text: "Synectics.", correct: false },
+      { text: "Delphi technique.", correct: false },
+      { text: "Brain storming.", correct: true },
+      { text: "Nominal group technique.", correct: false },
+    ],
+  },
+  {
+    question: "_________________ is the systematic development of a project idea for the eventual purpose of arriving at an investment decision.",
+    answers: [
+      { text: "Project identification.", correct: false },
+      { text: "Project formulation.", correct: true },
+      { text: "Project feasibility.", correct: false },
+      { text: "Project evaluation.", correct: false },
+    ],
+  },
+  {
+    question: "The process of preparing an inventory of skills needed for effective implementation of the project is called as ____________.",
+    answers: [
+      { text: "Economic viability.", correct: false },
+      { text: "Financial feasibility.", correct: false },
+      { text: "Technical feasibility.", correct: false },
+      { text: "Managerial competence.", correct: true },
+    ],
+  },
+  {
+    question: "_______________ implies the availability or otherwise of plant and machinery and technical know-how to produce the product.",
+    answers: [
+      { text: "Economic viability.", correct: false },
+      { text: "Financial feasibility.", correct: false },
+      { text: "Technical feasibility.", correct: true },
+      { text: "Managerial competence", correct: false },
+    ],
+  },
+  {
+    question: "CPM stands for ____________.",
+    answers: [
+      { text: "Continuous Path Method.", correct: false },
+      { text: "Clear Path Method.", correct: false },
+      { text: "Critical Path Method.", correct: true },
+      { text: "Critical Probabilistic Method.", correct: false },
+    ],
+  },
+  {
+    question: "_______________ is granted to small scale units under section 33B of the Income tax act, 1961.",
+    answers: [
+      { text: "Depreciation Allowance.", correct: false },
+      { text: "Development Debate.", correct: false },
+      { text: "Investment Allowance.", correct: false },
+      { text: "Rehabilitation Allowance.", correct: true },
+    ],
+  },
+  {
+    question: "DGTD stands for __________.",
+    answers: [
+      { text: "Directorate General of Technical Development.", correct: true },
+      { text: "District General of Technical Development.", correct: false },
+      { text: "District General of Taxation Deduction.", correct: false },
+      { text: "Directorate General of Taxation Deduction.", correct: false },
+    ],
+  },
+  {
+    question: "A provisional SSI registration certificate is valid for a period of __________.",
+    answers: [
+      { text: "four Years.", correct: false },
+      { text: "three Years.", correct: false },
+      { text: "two Years.", correct: false },
+      { text: "one year.", correct: true },
+    ],
+  },
+  {
+    question: "National Alliance of Young Entrepreneurs (NAYE) Sponsored an Entrepreneurial Development scheme with Bank of India in ______________.",
+    answers: [
+      { text: "January 1920.", correct: false },
+      { text: "August 1920.", correct: false },
+      { text: "January 1972.", correct: false },
+      { text: "August 1972.", correct: true },
+    ],
+  },
+  {
+    question: "Which of the following is not one of the 4 Ms?",
+    answers: [
+      { text: "Motivation.", correct: true },
+      { text: "Management.", correct: false },
+      { text: "Materials.", correct: false },
+      { text: "Money.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the list below does not form Intellectual Property?",
+    answers: [
+      { text: "Trade marks.", correct: false },
+      { text: "Patents.", correct: false },
+      { text: "Tangible assets.", correct: true },
+      { text: "Copyright.", correct: false },
+    ],
+  },
+  {
+    question: "The ‘T’ in a PESTLE analysis refers to ___________.",
+    answers: [
+      { text: "Time.", correct: false },
+      { text: "Technology.", correct: true },
+      { text: "Training.", correct: false },
+      { text: "Talent.", correct: false },
+    ],
+  },
+  {
+    question: "A business arrangement where one party allows another party to use a business Name and sell its products or services is known as __________.",
+    answers: [
+      { text: "A cooperative.", correct: false },
+      { text: "A franchise.", correct: true },
+      { text: "An owner-manager business.", correct: false },
+      { text: "A limited company.", correct: false },
+    ],
+  },
+  {
+    question: "What is the role of a Business Angel?",
+    answers: [
+      { text: "To provide small business advice.", correct: false },
+      { text: "To set up a franchise business.", correct: false },
+      { text: "To provide capital for business development in exchange for a stake in the Business ownership.", correct: true },
+      { text: "To assist an entrepreneur to open a lifestyle business.", correct: false },
+    ],
+  },
+  {
+    question: "A key aspect of the financial section of the business plan is _________.",
+    answers: [
+      { text: "A statement of management skills.", correct: false },
+      { text: "A realistic sales forecast.", correct: true },
+      { text: "Production capacity.", correct: false },
+      { text: "A description of competitors.", correct: false },
+    ],
+  },
+  {
+    question: "Which one of the following describes unemployment?",
+    answers: [
+      { text: "The number of people who voluntarily choose not to work.", correct: false },
+      { text: "The number of people who are jobless and are actively seeking work.", correct: true },
+      { text: "The number of people who are not actively seeking work.", correct: false },
+      { text: "The number of people actively seeking work who find work.", correct: false },
+    ],
+  },
+  {
+    question: "Idea of new product is tested in potential consumers to determine consumer acceptance at _________ stage.",
+    answers: [
+      { text: "Concept.", correct: false },
+      { text: "Product development.", correct: false },
+      { text: "Test marketing.", correct: true },
+      { text: "Commercialization.", correct: false },
+    ],
+  },
+  {
+    question: "Which one of the following is not considered as one of the building blocks of the model entrepreneur?",
+    answers: [
+      { text: "Technical skills.", correct: false },
+      { text: "Management competencies.", correct: false },
+      { text: "Business awareness.", correct: true },
+      { text: "Personal attributes.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following factors does the macro-environment not include?",
+    answers: [
+      { text: "Political and regulatory factors.", correct: false },
+      { text: "Customer needs in a given market.", correct: true },
+      { text: "Social and demographic factors.", correct: false },
+      { text: "Technological changes.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following statements is false regarding Electronic commerce?",
+    answers: [
+      { text: "Can allow new ventures to compete on more or less equal terms with large firms.", correct: false },
+      { text: "Can lead to small businesses having reduced contact with its customers.", correct: false },
+      { text: "Is rarely used in small businesses.", correct: true },
+      { text: "Is used in many different industries and markets.", correct: false },
+    ],
+  },
+  {
+    question: "Strategic entrepreneurial marketing has been summarised as the 4Is: identification of target markets, interactive marketing methods, informal intelligence gathering and what is the fourth?",
+    answers: [
+      { text: "Innovation.", correct: true },
+      { text: "Instructiveness.", correct: false },
+      { text: "Independence.", correct: false },
+      { text: "Internet.", correct: false },
+    ],
+  },
+  {
+    question: "An entrepreneur who owns more than one business at a time is called ________.",
+    answers: [
+      { text: "An intrapreneur.", correct: false },
+      { text: "A corporate entrepreneur.", correct: false },
+      { text: "A portfolio entrepreneur.", correct: true },
+      { text: "None of the above.", correct: false },
+    ],
+  },
+  {
+    question: "Industries producing complete articles for direct consumption & also processing industries is called as _______________.",
+    answers: [
+      { text: "Manufacturing industries.", correct: true },
+      { text: "Feeder Industries.", correct: false },
+      { text: "Service Industries.", correct: false },
+      { text: "Mining or Quarrying.", correct: false },
+    ],
+  },
+  {
+    question: "_____________ is primarily concerned with the identification, qualification and evaluation of the project resources.",
+    answers: [
+      { text: "Techno-economic analysis.", correct: false },
+      { text: "Feasibility analysis.", correct: true },
+      { text: "Input analysis.", correct: false },
+      { text: "Financial analysis.", correct: false },
+    ],
+  },
+  {
+    question: "LOB stands for ____________.",
+    answers: [
+      { text: "Line of Business.", correct: false },
+      { text: "Line of Balance.", correct: true },
+      { text: "Loss of Business.", correct: false },
+      { text: "Loss of Balance", correct: false },
+    ],
+  },
+  {
+    question: "Underestimation of project cost leads to ___________.",
+    answers: [
+      { text: "Time under run.", correct: false },
+      { text: "Cost under run", correct: false },
+      { text: "Time over run.", correct: false },
+      { text: "Cost over run.", correct: true },
+    ],
+  },
+  {
+    question: "New entrepreneurs entering the field of medium industry for the first time can have market studies with the subsidiary of ___________.",
+    answers: [
+      { text: "75% of the cost or Rs.15000 whichever is less.", correct: true },
+      { text: "75% of the cost or Rs.15000 whichever is high", correct: false },
+      { text: "50% of the cost or Rs.15000 whichever is less.", correct: false },
+      { text: "50% of the cost or Rs.15000 whichever is high", correct: false },
+    ],
+  },
+  {
+    question: "Section 80 HHB provides for a deduction of ___________________ of profits and gains earned by a resident Indian company.",
+    answers: [
+      { text: "65%.", correct: false },
+      { text: "50%.", correct: true },
+      { text: "55%.", correct: false },
+      { text: "60%.", correct: false },
+    ],
+  },
+  {
+    question: "Decisions which are non-repetitive and novel nature and required to solve unstructured problem is called as __________.",
+    answers: [
+      { text: "Programmed decisions.", correct: false },
+      { text: "Non-programmed decisions.", correct: true },
+      { text: "Routine decisions.", correct: false },
+      { text: "Strategic decisions.", correct: false },
+    ],
+  },
+  {
+    question: "The application for registration of a small scale unit should be submitted to the _______ .",
+    answers: [
+      { text: "General manager, DIC.", correct: true },
+      { text: "Director, DIC.", correct: false },
+      { text: "General manager. NSIC.", correct: false },
+      { text: "Director, NSIC.", correct: false },
+    ],
+  },
+  {
+    question: "The type of diversification in which the company adds complementary to the existing product or service line is _________.",
+    answers: [
+      { text: "Conglomerate diversification.", correct: false },
+      { text: "Horizontal integration.", correct: false },
+      { text: "Vertical integration.", correct: true },
+      { text: "Concentric integration.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following is not an aspect of appraisal of term loans by commercial banks?",
+    answers: [
+      { text: "Financial feasibility.", correct: false },
+      { text: "Technical feasibility.", correct: false },
+      { text: "Economic feasibility.", correct: false },
+      { text: "Societal feasibility.", correct: true },
+    ],
+  },
+  {
+    question: "The type of diversification in which the company adds up same type of products at the same level of production is ____________.",
+    answers: [
+      { text: "Conglomerate diversification.", correct: false },
+      { text: "Horizontal integration.", correct: true },
+      { text: "Vertical integration.", correct: false },
+      { text: "Concentric integration.", correct: false },
+    ],
+  },
+  {
+    question: "When a firm enters into some business which is related with its present business in terms of technology, marketing or both it is called as _____________.",
+    answers: [
+      { text: "Conglomerate diversification.", correct: false },
+      { text: "Horizontal integration.", correct: false },
+      { text: "Vertical integration.", correct: false },
+      { text: "Concentric integration.", correct: true },
+    ],
+  },
+  {
+    question: "When a firm enters into business which is unrelated to its existing business both in terms of technology and marketing ______________.",
+    answers: [
+      { text: "Conglomerate diversification.", correct: true },
+      { text: "Horizontal integration.", correct: false },
+      { text: "Vertical integration.", correct: false },
+      { text: "Concentric integration", correct: false },
+    ],
+  },
+  {
+    question: "District Industries Centres are located ____________.",
+    answers: [
+      { text: "In each district.", correct: true },
+      { text: "In each state.", correct: false },
+      { text: "Only in selected districts.", correct: false },
+      { text: "Only in selected states.", correct: false },
+    ],
+  },
+  {
+    question: "The purpose of soft loan scheme is to encourage units to undertake ___________.",
+    answers: [
+      { text: "Modernization of plant and machinery.", correct: false },
+      { text: "Replacement of plant and machinery.", correct: false },
+      { text: "Renovation of plant and machinery.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "Seed capital assistance ___________.",
+    answers: [
+      { text: "A long-term assistance.", correct: false },
+      { text: "Initial assistance.", correct: true },
+      { text: "A help for the purchase of seeds.", correct: false },
+      { text: "A short-term assistance.", correct: false },
+    ],
+  },
+  {
+    question: "EXIM bank is a __________.",
+    answers: [
+      { text: "State-level institution.", correct: false },
+      { text: "Regional-level institution.", correct: false },
+      { text: "All India institution.", correct: true },
+      { text: "International institution.", correct: false },
+    ],
+  },
+  {
+    question: "DIC is headed by General Manager in the rank of ___________.",
+    answers: [
+      { text: "Joint Director of industries.", correct: true },
+      { text: "Assistant Director of industries.", correct: false },
+      { text: "Non-departmental officer.", correct: false },
+      { text: "Departmental officer.", correct: false },
+    ],
+  },
+  {
+    question: "Institutional agencies grant financial assistance to small scale industries for _________.",
+    answers: [
+      { text: "Participation in equity capital only.", correct: false },
+      { text: "Acquisition of fixed assets.", correct: false },
+      { text: "Working capital assistance.", correct: false },
+      { text: "All of the above.", correct: true },
+    ],
+  },
+  {
+    question: "Under section 80J of the income tax act, 1961, small-scale industries are exempted from the payment of income tax on their profits at ___________.",
+    answers: [
+      { text: "6% p.a.", correct: true },
+      { text: "6% p.m.", correct: false },
+      { text: "5% p.a.", correct: false },
+      { text: "5% p.a.", correct: false },
+    ],
+  },
+  {
+    question: "The policy which stressed the role of cottage and small-scale industries for balanced industrial development of the country is ___________.",
+    answers: [
+      { text: "IPR 1940.", correct: false },
+      { text: "IPR 1948.", correct: true },
+      { text: "IPR 1956.", correct: false },
+      { text: "IPR 1977.", correct: false },
+    ],
+  },
+  {
+    question: "The policy which emphasized the need of promoting small-scale industries through integrated industrial development is _____________.",
+    answers: [
+      { text: "IPR 1948.", correct: false },
+      { text: "IPR 1956.", correct: false },
+      { text: "IPR 1977.", correct: true },
+      { text: "IPR 1980.", correct: false },
+    ],
+  },
+  {
+    question: "The small scale unit wishing to export has to obtain exporters code number from _________.",
+    answers: [
+      { text: "The Reserve Bank of India.", correct: true },
+      { text: "The Central Bank of India.", correct: false },
+      { text: "Any Regional Bank.", correct: false },
+      { text: "Any International Bank.", correct: false },
+    ],
+  },
+  {
+    question: "The expenses incurred on the setting up of the enterprise are called as _________.",
+    answers: [
+      { text: "Cost of financing.", correct: false },
+      { text: "Cost of promotion.", correct: true },
+      { text: "Cost of fixed assets.", correct: false },
+      { text: "Cost of current assets.", correct: false },
+    ],
+  },
+  {
+    question: "Over–capitalization arises due to ___________.",
+    answers: [
+      { text: "Excess of assets over the liabilities.", correct: false },
+      { text: "Excess of liabilities over the assets.", correct: false },
+      { text: "Actual earnings are lower than the expected earnings.", correct: true },
+      { text: "Actual earnings are higher than the expected earnings.", correct: false },
+    ],
+  },
+  {
+    question: "Under-capitalization arises due to __________.",
+    answers: [
+      { text: "Excess of assets over the liabilities.", correct: false },
+      { text: "Excess of liabilities over the assets.", correct: false },
+      { text: "Actual capitalization is higher than the proper capitalization.", correct: false },
+      { text: "Actual capitalization is lower than the proper capitalization.", correct: true },
+    ],
+  },
+  {
+    question: "Which of the following leads to over-capitalization?",
+    answers: [
+      { text: "Under-estimation of the initial rate of earnings.", correct: false },
+      { text: "Acquiring fixed assets on excessive amounts.", correct: true },
+      { text: "Using lower-rate of capitalization.", correct: false },
+      { text: "Underestimation of required funds.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following leads to under-capitalization?",
+    answers: [
+      { text: "Raising of more money by issue of shares.", correct: false },
+      { text: "Acquiring fixed assets on excessive amounts.", correct: false },
+      { text: "Over-estimation of earnings for enterprise.", correct: false },
+      { text: "Under-estimation of the initial rate of earnings.", correct: true },
+    ],
+  },
+  {
+    question: "Business means ________.",
+    answers: [
+      { text: "Commerce.", correct: false },
+      { text: "Industry and commerce.", correct: true },
+      { text: "Trade and commerce.", correct: false },
+      { text: "Selling and buying of goods.", correct: false },
+    ],
+  },
+  {
+    question: "A valid definition of a business purpose is to ______.",
+    answers: [
+      { text: "Create a customer.", correct: false },
+      { text: "Maximize profits.", correct: true },
+      { text: "Serve the society.", correct: false },
+      { text: "Increase the wealth of the firm.", correct: false },
+    ],
+  },
+  {
+    question: "Reserve bank of India is a/an _______.",
+    answers: [
+      { text: "Statutory corporation.", correct: true },
+      { text: "Company limited by guarantee.", correct: false },
+      { text: "Company limited by shares.", correct: false },
+      { text: "Unlimited company.", correct: false },
+    ],
+  },
+  {
+    question: "A public corporation means _____.",
+    answers: [
+      { text: "Public company.", correct: false },
+      { text: "Government company.", correct: false },
+      { text: "Statutory corporation.", correct: true },
+      { text: "Department of union government", correct: false },
+    ],
+  },
+  {
+    question: "Promoter is a person who ________.",
+    answers: [
+      { text: "Takes part in the incorporation of a company.", correct: true },
+      { text: "Is a director.", correct: false },
+      { text: "Is a relative of the managing director.", correct: false },
+      { text: "Works to publicity to the company.", correct: false },
+    ],
+  },
+  {
+    question: "The term Capitalization is used in relation to ______.",
+    answers: [
+      { text: "Sole-proprietorship.", correct: false },
+      { text: "Partnership.", correct: false },
+      { text: "Joint-stock companies.", correct: true },
+      { text: "Co-operative societies", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following sources is not used for medium-term financing?",
+    answers: [
+      { text: "Issue of equity shares.", correct: true },
+      { text: "Issue of debentures.", correct: false },
+      { text: "Term loans from banks.", correct: false },
+      { text: "Sale of current asset.", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following securities proves a burden on the finances of the company, when the company is not earning profits?",
+    answers: [
+      { text: "Equity shares.", correct: false },
+      { text: "Preference shares.", correct: false },
+      { text: "Redeemable preference shares.", correct: false },
+      { text: "Debentures.", correct: true },
+    ],
+  },
+  {
+    question: "Investment in which of the following is most risky?",
+    answers: [
+      { text: "Equity shares.", correct: false },
+      { text: "Preference shares.", correct: false },
+      { text: "Debentures.", correct: true },
+      { text: "Land.", correct: false },
+    ],
+  },
+  {
+    question: "A project, which may not add to the existing profits, should be financed by _________",
+    answers: [
+      { text: "Debentures.", correct: true },
+      { text: "Preference share capital.", correct: false },
+      { text: "Equity capital.", correct: false },
+      { text: "Public deposits.", correct: false },
+    ],
+  },
+  {
+    question: "Business risks can be ______.",
+    answers: [
+      { text: "Reduced.", correct: true },
+      { text: "Avoided.", correct: false },
+      { text: "Ignored.", correct: false },
+      { text: "Erased.", correct: false },
+    ],
+  },
+  {
+    question: "O & M refers to ____________",
+    answers: [
+      { text: "Overall efficiency of business.", correct: false },
+      { text: "Efficiency of office and administrative work.", correct: false },
+      { text: "Office work measurement.", correct: false },
+      { text: "Office and management study.", correct: true },
+    ],
+  },
+  {
+    question: "The oldest form of business organization is ______.",
+    answers: [
+      { text: "Partnership.", correct: false },
+      { text: "Sole proprietorship.", correct: true },
+      { text: "Joint-stock company.", correct: false },
+      { text: "Co-operative undertaking.", correct: false },
+    ],
+  },
+  {
+    question: "Memorandum of association of a firm contains _______.",
+    answers: [
+      { text: "Rules regarding the internal management of the company.", correct: false },
+      { text: "Rules regarding the constitution and activities of the company.", correct: true },
+      { text: "Rules regarding the external management.", correct: false },
+      { text: "Rules regarding the constitution.", correct: false },
+    ],
+  },
+  {
+    question: "A Company is called an artificial person because ____.",
+    answers: [
+      { text: "It does not have the shape of a natural person.", correct: false },
+      { text: "It cannot be used in the court of law.", correct: false },
+      { text: "It is invisible and intangible.", correct: true },
+      { text: "It exists only in contemplation of law.", correct: false },
+    ],
+  },
+  {
+    question: "The charter of a company is its ______.",
+    answers: [
+      { text: "Prospectus.", correct: true },
+      { text: "Statement lieu of prospectus.", correct: false },
+      { text: "Memorandum of association.", correct: false },
+      { text: "Articles of association.", correct: false },
+    ],
+  },
+  {
+    question: "A person owning and running a small firm, is known as ________.",
+    answers: [
+      { text: "A manager-owner.", correct: false },
+      { text: "An owner-manager.", correct: true },
+      { text: "A professional adapter.", correct: false },
+      { text: "An enterprise worker.", correct: false },
+    ],
+  },
+  {
+    question: "Most entrepreneurs choose:",
+    answers: [
+      { text: "High-risk ventures.", correct: false },
+      { text: "Low-risk ventures.", correct: false },
+      { text: "Moderate (or calculated) risk ventures.", correct: true },
+      { text: "Choose no risk ventures.", correct: false },
+    ],
+  },
+  {
+    question: "One UK government initiative to encourage Entrepreneurship in schools is _________.",
+    answers: [
+      { text: "Young Enterprise.", correct: true },
+      { text: "Youth venture.", correct: false },
+      { text: "Young Business.", correct: false },
+      { text: "Young Initiative.", correct: false },
+    ],
+  },
+  {
+    question: "One of the disadvantages of a franchise business for a franchisee is ________.",
+    answers: [
+      { text: "Lack of independence.", correct: true },
+      { text: "Franchise businesses typically have a high failure rate.", correct: false },
+      { text: "Lack of brand identity.", correct: false },
+      { text: "Training is not normally provided by the franchisor.", correct: false },
+    ],
+  },
+  {
+    question: "The Markets and Competitors section of a business plan should contain ____________.",
+    answers: [
+      { text: "A statement of the target market.", correct: false },
+      { text: "The size of each market segment.", correct: false },
+      { text: "The key characteristics of buyers in each business segment.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "As a new company grows, the entrepreneur will need to _________.",
+    answers: [
+      { text: "Be responsive to changes in the market.", correct: false },
+      { text: "Ensure financial controls are maintained.", correct: false },
+      { text: "Build a management team.", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "An entrepreneur in the hosiery business found his hosiery was not selling due to its color. What is the best source of this information?",
+    answers: [
+      { text: "Supplier.", correct: false },
+      { text: "Retailer.", correct: true },
+      { text: "Competition.", correct: false },
+      { text: "Government bureau.", correct: false },
+    ],
+  },
+  {
+    question: "Entrepreneurship can best be described as _________.",
+    answers: [
+      { text: "A process that requires setting up a business.", correct: false },
+      { text: "Taking a significant risk in a business context.", correct: false },
+      { text: "Having a strong vision.", correct: false },
+      { text: "A process involving innovation, new products or services, and value creation.", correct: true },
+    ],
+  },
+  {
+    question: "___________, which is included in the project cost, is estimated on the basis of the year when the enterprise breaks even.",
+    answers: [
+      { text: "Working capital", correct: true },
+      { text: "Cost of capital", correct: false },
+      { text: "Cost of production", correct: false },
+      { text: "Cost of equity", correct: false },
+    ],
+  },
+  {
+    question: "The minimum amount of ______________, irrespective of private participation, could be specified at a minimum 17.5 per cent of project costs by lending institutions.",
+    answers: [
+      { text: "Bank loans", correct: false },
+      { text: "Promotors contribution", correct: true },
+      { text: "Fixed capital", correct: false },
+      { text: "Working capital", correct: false },
+    ],
+  },
+  {
+    question: "__________ set up for the purpose of financing, facilitating, and promoting foreign trade of India.",
+    answers: [
+      { text: "Repco bank", correct: false },
+      { text: "SBI", correct: false },
+      { text: "EXIM bank", correct: true },
+      { text: "HDFC", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following is not considered to be a characteristic of a project?",
+    answers: [
+      { text: "An established objective", correct: false },
+      { text: "Complex tasks", correct: false },
+      { text: "A clear beginning and end", correct: false },
+      { text: "Only for internal use.", correct: true },
+    ],
+  },
+  {
+    question: "Project management is ideally suited for a business environment requiring all of the following except _________.",
+    answers: [
+      { text: "Flexibility", correct: false },
+      { text: "Innovation", correct: false },
+      { text: "Speed", correct: false },
+      { text: "Repeatability.", correct: true },
+    ],
+  },
+  {
+    question: "Integration of project management with the organization takes place with the _______________.",
+    answers: [
+      { text: "Master budget", correct: false },
+      { text: "Strategic plan", correct: false },
+      { text: "Process of managing actual projects", correct: false },
+      { text: "Both b and c.", correct: true },
+    ],
+  },
+  {
+    question: "The content of the final report typically includes __________.",
+    answers: [
+      { text: "Executive summary", correct: false },
+      { text: "Review and analysis", correct: false },
+      { text: "Recommendations", correct: false },
+      { text: "If all the above are correct.", correct: true },
+    ],
+  },
+  {
+    question: "Project mission and objectives, procedures and systems used, typically appear in the _____ section of the final project report.",
+    answers: [
+      { text: "Analysis.", correct: true },
+      { text: "Recommendation", correct: false },
+      { text: "Lessons learned", correct: false },
+      { text: "Financial feasibility", correct: false },
+    ],
+  },
+  {
+    question: "What are the components of the project report ________.",
+    answers: [
+      { text: "Requirement of funds", correct: false },
+      { text: "Location", correct: false },
+      { text: "Manpower", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "Market potential of the project report includes ________.",
+    answers: [
+      { text: "Demand and supply conditions", correct: false },
+      { text: "Market strategy", correct: false },
+      { text: "After-sales service", correct: false },
+      { text: "All the above.", correct: true },
+    ],
+  },
+  {
+    question: "Every entrepreneur should draw an _______ for his project to ensure the timely completion of all activities.",
+    answers: [
+      { text: "Cost structure", correct: false },
+      { text: "Implementation plan.", correct: true },
+      { text: "Market structure", correct: false },
+      { text: "Production structure", correct: false },
+    ],
+  },
+  {
+    question: "______________ describes the direction, the enterprise is going in, what its goals are, and how it is going to get there.",
+    answers: [
+      { text: "Project report.", correct: true },
+      { text: "Technical analysis", correct: false },
+      { text: "Market analysis", correct: false },
+      { text: "Financial analysis", correct: false },
+    ],
+  },
+  {
+    question: "Today, many companies use managerial techniques designed to encourage _________.",
+    answers: [
+      { text: "Increasing profits", correct: false },
+      { text: "Legal compliances", correct: false },
+      { text: "Ethical behaviour.", correct: true },
+      { text: "Shareholders value", correct: false },
+    ],
+  },
+  {
+    question: "Entrepreneurial development is the key to achieve all-round __________ through acceleration of industrial activities.",
+    answers: [
+      { text: "Increase in profits", correct: false },
+      { text: "Economic development.", correct: true },
+      { text: "Shareholders value", correct: false },
+      { text: "Business development", correct: false },
+    ],
+  },
+  {
+    question: "SWOT Analysis is a _____________ tool:",
+    answers: [
+      { text: "Conceptual.", correct: true },
+      { text: "Modern", correct: false },
+      { text: "Scientific", correct: false },
+      { text: "Traditional", correct: false },
+    ],
+  },
+  {
+    question: "NABARD is a Bank for _____________ development:",
+    answers: [
+      { text: "Urban", correct: false },
+      { text: "Agricultural and Rural.", correct: true },
+      { text: "Scientific", correct: false },
+      { text: "Agriculture and research", correct: false },
+    ],
+  },
+  {
+    question: "Which of these is not a type of entrepreneurship?",
+    answers: [
+      { text: "Small business entrepreneurship", correct: false },
+      { text: "Scalable entrepreneurship", correct: false },
+      { text: "Large scale entrepreneurship", correct: false },
+      { text: "Intrapreneurship.", correct: true },
+    ],
+  },
+  {
+    question: "Which action of an entrepreneur will most likely result in creative destruction?",
+    answers: [
+      { text: "Developing a new product.", correct: true },
+      { text: "Taking over a competitor’s business", correct: false },
+      { text: "Issuing shares to individuals and institutions", correct: false },
+      { text: "Lowering prices of your product or service", correct: false },
+    ],
+  },
+  {
+    question: "According to Schumpeter, innovative entrepreneurs would:",
+    answers: [
+      { text: "Thrive in the market", correct: false },
+      { text: "Not survive and disappear from the market.", correct: false },
+      { text: "Get absorbed within larger innovative businesses.", correct: true },
+      { text: "Get absorbed within non-innovative businesses", correct: false },
+    ],
+  },
+  {
+    question: "Which of these is not a challenge for the entrepreneur?",
+    answers: [
+      { text: "Managing the cash flow", correct: false },
+      { text: "Recruiting new employees", correct: false },
+      { text: "Choosing the product or service to sell", correct: false },
+      { text: "Formulating rules and regulations relating to conducting entrepreneurship in their country.", correct: true },
+    ],
+  },
+  {
+    question: "Which of these theories involve taking a moderate amount of risk as a function of skill and not chance?",
+    answers: [
+      { text: "Need for achievement", correct: false },
+      { text: "Need for affiliation.", correct: true },
+      { text: "Need for power", correct: false },
+      { text: "Need for independence", correct: false },
+    ],
+  },
+  {
+    question: "Which of these is not a category of external forces that affects a business?",
+    answers: [
+      { text: "Competitive forces", correct: false },
+      { text: "Technological forces.", correct: true },
+      { text: "Economic forces", correct: false },
+      { text: "Socio-economic forces", correct: false },
+    ],
+  },
+  {
+    question: "Which among these is a money manager making risk investments from equity capital for better returns?",
+    answers: [
+      { text: "Entrepreneur", correct: false },
+      { text: "Businessperson", correct: false },
+      { text: "Buyer", correct: false },
+      { text: "Venture capitalist.", correct: true },
+    ],
+  },
+  {
+    question: "Andrew Carnegie belonged to this century:",
+    answers: [
+      { text: "16th to 17th Century", correct: false },
+      { text: "20th to 21st Century.", correct: false },
+      { text: "17th to 18th Century", correct: false },
+      { text: "19th to 20th Century.", correct: true },
+    ],
+  },
+  {
+    question: "Which of these is the first activity of a new business?",
+    answers: [
+      { text: "Departure point.", correct: true },
+      { text: "Goal Orientation", correct: false },
+      { text: "Business skill development", correct: false },
+      { text: "None of the above", correct: false },
+    ],
+  },
+  {
+    question: "Who should be involved in preparing a firm’s business plan?",
+    answers: [
+      { text: "Accountant", correct: false },
+      { text: "Engineer", correct: false },
+      { text: "Entrepreneur.", correct: true },
+      { text: "None of the above", correct: false },
+    ],
+  },
+  {
+    question: "What should be the main worry of a founder asking for capital in exchange for equity shares?",
+    answers: [
+      { text: "Valuation", correct: false },
+      { text: "Control", correct: false },
+      { text: "Capitalisation.", correct: true },
+      { text: "Legal formalities", correct: false },
+    ],
+  },
+  {
+    question: "Ownership position of less than 50 per cent in a business is known as:",
+    answers: [
+      { text: "Majority Interest", correct: false },
+      { text: "Joint Venture", correct: false },
+      { text: "Minority Interest.", correct: true },
+      { text: "None of the above", correct: false },
+    ],
+  },
+  {
+    question: "Which of these is also known as corporate venturing?",
+    answers: [
+      { text: "Intrapreneurship.", correct: true },
+      { text: "Mergers", correct: false },
+      { text: "Entrepreneurship", correct: false },
+      { text: "Acquisition", correct: false },
+    ],
+  },
+  {
+    question: "Entrepreneurship Development Program is helpful for:",
+    answers: [
+      { text: "First-generation entrepreneurs.", correct: true },
+      { text: "Future generation entrepreneurs", correct: false },
+      { text: "Existing Entrepreneurs", correct: false },
+      { text: "None of the above", correct: false },
+    ],
+  },
+  {
+    question: "Ownership position of more than 50 per cent in a business is known as:",
+    answers: [
+      { text: "Minority Interest", correct: false },
+      { text: "Joint Venture", correct: false },
+      { text: "Majority Interest.", correct: true },
+      { text: "None of the above", correct: false },
+    ],
+  },
+  {
+    question: "What is the purpose of a feasibility study for starting a new venture?",
+    answers: [
+      { text: "Exploring for potential customers", correct: false },
+      { text: "Estimate sales", correct: false },
+      { text: "To understand if there are any barriers to success.", correct: true },
+      { text: "None of the above", correct: false },
+    ],
+  },
+  {
+    question: "The entrepreneur distinguished themselves from capital provider in __________________",
+    answers: [
+      { text: "Middle Ages", correct: false },
+      { text: "17th Century", correct: false },
+      { text: "18th Century.", correct: true },
+      { text: "19th Century", correct: false },
+    ],
+  },
+  {
+    question: "_____________ is the process through which individual perceives opportunities without regard to resources they possess.",
+    answers: [
+      { text: "Start-up Management", correct: false },
+      { text: "Entrepreneurship.", correct: true },
+      { text: "Financial Analysis", correct: false },
+      { text: "Feasibility Planning", correct: false },
+    ],
+  },
+  {
+    question: "The term ‘Entrepreneur’ was derived from French word ____________",
+    answers: [
+      { text: "Enterpurpose", correct: false },
+      { text: "Enterprise", correct: false },
+      { text: "Enterprocedure", correct: false },
+      { text: "Enterprendre.", correct: true },
+    ],
+  },
+  {
+    question: "The term Entrepreneur was first defined by Irish-French economist ____________",
+    answers: [
+      { text: "Richard William", correct: false },
+      { text: "Richard Cantillon.", correct: true },
+      { text: "James Bernard", correct: false },
+      { text: "W.B. Gartner", correct: false },
+    ],
+  },
+  {
+    question: "The process of Entrepreneurship is divided into two parts: _________________",
+    answers: [
+      { text: "Idea Generation and Feasibility study.", correct: true },
+      { text: "Innovation generation and Distribution Channel", correct: false },
+      { text: "Creativity and Development", correct: false },
+      { text: "Profit and Economic Development.", correct: false },
+    ],
+  },
+  {
+    question: "The idea generation process of entrepreneurship are ______________",
+    answers: [
+      { text: "Germination", correct: false },
+      { text: "Preparation", correct: false },
+      { text: "Incubation", correct: false },
+      { text: "All of these.", correct: true },
+    ],
+  },
+  {
+    question: "The feasibility study process of entrepreneurship are _____________",
+    answers: [
+      { text: "Illumination", correct: false },
+      { text: "Verification", correct: false },
+      { text: "Both (a) & (b).", correct: true },
+      { text: "None of these", correct: false },
+    ],
+  },
+  {
+    question: "What are 6 Cs that motivate entrepreneur to establish their own business?",
+    answers: [
+      { text: "Change, challenge, creativity, control, curiosity and cash.", correct: true },
+      { text: "Customer, challenge, creation, control, curiosity and cash", correct: false },
+      { text: "Contact, connect, conversation, consideration, consumption and community.", correct: false },
+      { text: "Commitment, culture, continuous, cooperation, customer and control", correct: false },
+    ],
+  },
+  {
+    question: "Micro, Small & Medium Enterprise are classified into two classes by MSMEDC Act 2006:",
+    answers: [
+      { text: "Manufacturing & Service Enterprise.", correct: true },
+      { text: "Automobile & Electronic Enterprise", correct: false },
+      { text: "Research & Development Sector", correct: false },
+      { text: "None of these", correct: false },
+    ],
+  },
+  {
+    question: "“Think big, Think fast, Think Ahead. Ideas are no one’s monopoly” was said by:",
+    answers: [
+      { text: "Azim Premjee", correct: false },
+      { text: "Mukesh Ambani", correct: false },
+      { text: "Vijay Mallya", correct: false },
+      { text: "Dhirajlal Hirachand Ambani.", correct: true },
+    ],
+  },
+  {
+    question: "“The best way to predict the future is to create it” was said by:",
+    answers: [
+      { text: "F.W. Taylor", correct: false },
+      { text: "Flippo", correct: false },
+      { text: "Ruskin Bond", correct: false },
+      { text: "Peter F. Drucker.", correct: true },
+    ],
+  },
+  {
+    question: "Fiscal and monetary measures to stimulate investment include:",
+    answers: [
+      { text: "Lowering the rate of interest", correct: false },
+      { text: "Tax reduction & Public Expenditure", correct: false },
+      { text: "Price policy & Abolition of monopoly", correct: false },
+      { text: "All of these.", correct: true },
+    ],
+  },
+  {
+    question: "Sustainability of entrepreneur development depends on:",
+    answers: [
+      { text: "Technical skills", correct: false },
+      { text: "Technology", correct: false },
+      { text: "Organizational sustainability", correct: false },
+      { text: "All of these.", correct: true },
+    ],
+  },
+  {
+    question: "__________________ are the informal associations of people who choose to come together to find ways to improve their living condition.",
+    answers: [
+      { text: "NGO", correct: false },
+      { text: "Self-Help Groups.", correct: true },
+      { text: "Private companies", correct: false },
+      { text: "None of these", correct: false },
+    ],
+  },
+  {
+    question: "‘Angels’ usually provide which type of financing?",
+    answers: [
+      { text: "Debt", correct: false },
+      { text: "Equity.", correct: true },
+      { text: "Stock", correct: false },
+      { text: "None of these", correct: false },
+    ],
+  },
+  {
+    question: "Which financing option has become a popular choice for entrepreneurs?",
+    answers: [
+      { text: "Angel investor", correct: false },
+      { text: "Credit cards.", correct: true },
+      { text: "Venture capital", correct: false },
+      { text: "Public offering", correct: false },
+    ],
+  },
+  {
+    question: "Entrepreneurs are __________________",
+    answers: [
+      { text: "Moderate risk takers", correct: false },
+      { text: "High risk takers", correct: false },
+      { text: "Avoidance", correct: false },
+      { text: "Both (a) & (b).", correct: true },
+    ],
+  },
+];
+
+
+      const questionElement = document.getElementById("question");
+      const answerButtons = document.getElementById("answer-buttons");
+      const nextButton = document.getElementById("next-btn");
+
+      let currentQuestionIndex = 0;
+      let score = 0;
+
+      function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        nextButton.innerHTML = "Next";
+        showQuestion();
+      }
+
+      function showQuestion() {
+        resetState();
+        let currentQuestion = questions[currentQuestionIndex];
+        let questionNo = currentQuestionIndex + 1;
+        questionElement.innerHTML = questionNo + ". " + currentQuestion.question;
+
+        currentQuestion.answers.forEach(answer => {
+          const button = document.createElement("button");
+          button.innerHTML = answer.text;
+          button.classList.add("btn");
+          answerButtons.appendChild(button);
+          if (answer.correct) {
+            button.dataset.correct = answer.correct;
+          }
+          button.addEventListener("click", selectAnswer);
+        });
+      }
+
+      function resetState() {
+        nextButton.style.display = "none";
+        while (answerButtons.firstChild) {
+          answerButtons.removeChild(answerButtons.firstChild);
+        }
+      }
+
+      function selectAnswer(e) {
+        const selectedBtn = e.target;
+        const isCorrect = selectedBtn.dataset.correct === "true";
+        if (isCorrect) {
+          selectedBtn.classList.add("correct");
+          score++;
+        } else {
+          selectedBtn.classList.add("incorrect");
+        }
+        Array.from(answerButtons.children).forEach(button => {
+          if (button.dataset.correct === "true") {
+            button.classList.add("correct");
+          }
+          button.disabled = true;
+        });
+        nextButton.style.display = "block";
+      }
+
+      function showScore() {
+        resetState();
+        questionElement.innerHTML = `You scored ${score} out of ${questions.length}!`;
+        nextButton.innerHTML = "Play Again";
+        nextButton.style.display = "block";
+      }
+
+      function handleNextButton() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          showQuestion();
+        } else {
+          showScore();
+        }
+      }
+
+      nextButton.addEventListener("click", () => {
+        if (currentQuestionIndex < questions.length) {
+          handleNextButton();
+        } else {
+          startQuiz();
+        }
+      });
+
+      startQuiz();
+    </script>
+  </body>
+</html>
